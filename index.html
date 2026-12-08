@@ -1,43 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Team X – Project Demo</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      color: #222;
-    }
-    h1 {
-      color: #0366d6;
-    }
-    .card {
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 30px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Treats Bakery</title>
+    <!-- Load the colors, fonts, and page layout from style.css -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Team X Project</h1>
-  <p>Welcome to our public project page for the SWDV-152 class at CWI.</p>
+    <header>
+        <h1>Sweet Treats Bakery</h1>
+        <p>Browse our bakery favorites for pickup.</p>
+    </header>
 
-  <div class="card">
-    <h2>About this site</h2>
-    <p>This is the public-facing site for our team.  
-    All development work happens in our private repository.</p>
-    <p>Replace this content with your project description, demo, screenshots, or documentation.</p>
-  </div>
+    <div>
 
-  <p style="margin-top: 40px; color: #666; font-size: 0.9em;">
-    Built with GitHub Pages • Agile & Scrum – College of Western Idaho
-  </p>
+    <details>
+        <summary>
+            Shopping Cart
+        </summary>
+
+        <div class="shopping-cart">
+            <h3>Your Shopping Cart</h3>
+
+            <!-- JavaScript inserts cart products here -->
+            <div id="buyItems">
+                <h4 class="empty">Your cart is empty</h4>
+            </div>
+
+            <!-- Cart subtotal -->
+            <div>
+                <h4>Subtotal: <span class="sum-prices"></span></h4>
+            </div>
+
+            <!-- Checkout button (not functional) -->
+            <button class="checkout hidden" type="button">
+                Checkout
+            </button>
+        </div>
+    </details>
+
+    </div>
+
+    <main>
+        <h2>Our Bakery Products</h2>
+        <!--Andres Sanchez - 12/08/2026 - Allergy notice for the whole menu-->
+        <p class="allergy-notice">
+            <strong>Allergy info:</strong> Each product lists the major allergens it contains.
+            All items are made in a kitchen that also handles nuts. Please ask our staff if you have questions.
+        </p>
+
+        <section>
+            <h2>Cookies</h2>
+
+             <div class="product-gallery"> <!-- this div contains the product cards for cookies -->
+                <div class="product-card"> <!-- this is copy and paste all the way down, except for the content -->
+                    <h3 class="productName">Chocolate Chip Cookie</h3>
+                    <p>A soft cookie filled with chocolate chips.</p>
+                    <span>$</span><span class="price">2.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="1">Add to Cart</button>
+                    </p>
+                        <!-- added product ID and button, copy with rest-->
+                    <!--Andres Sanchez - 12/08/2026 - Allergen warnings-->
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs, Soy</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Sugar Cookie</h3>
+                    <p>A classic sugar cookie topped with icing.</p>
+                    <span>$</span><span class="price">2.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="2">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Oatmeal Raisin Cookie</h3>
+                    <p>A chewy oatmeal cookie with raisins and cinnamon.</p>
+                    <span>$</span><span class="price">2.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="3">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Snickerdoodle Cookie</h3>
+                    <p>A soft sugar cookie coated in cinnamon sugar.</p>
+                    <span>$</span><span class="price">2.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="4">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pastries</h2>
+
+            <div class="product-gallery">
+                <div class="product-card">
+                    <h3 class="productName">Butter Croissant</h3>
+                    <p>A flaky pastry with a buttery center.</p>
+                    <span>$</span><span class="price">3.50</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="5">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Cinnamon Roll</h3>
+                    <p>A soft cinnamon roll topped with vanilla icing.</p>
+                    <span>$</span><span class="price">4.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="6">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Apple Danish</h3>
+                    <p>A flaky pastry filled with apples and topped with glaze.</p>
+                    <span>$</span><span class="price">3.75</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="7">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Chocolate Croissant</h3>
+                    <p>A flaky, buttery pastry filled with chocolate.</p>
+                    <span>$</span><span class="price">4.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="8">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs, Soy</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Breads</h2>
+
+            <div class="product-gallery">
+                <div class="product-card">
+                    <h3 class="productName">Sourdough Bread</h3>
+                    <p>A crusty loaf with a soft center and a slightly tangy flavor.</p>
+                    <span>$</span><span class="price">7.00</span><span> per loaf</span>
+                    <p>
+                        <button class="addToCart" data-product-id="9">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">French Bread</h3>
+                    <p>A traditional loaf with a crisp crust and soft center.</p>
+                    <span>$</span><span class="price">5.00</span><span> per loaf</span>
+                    <p>
+                        <button class="addToCart" data-product-id="10">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Banana Bread</h3>
+                    <p>A moist sweet bread made with bananas.</p>
+                    <span>$</span><span class="price">6.00</span><span> per loaf</span>
+                    <p>
+                        <button class="addToCart" data-product-id="11">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Blueberry Bread</h3>
+                    <p>A moist sweet bread filled with blueberries.</p>
+                    <span>$</span><span class="price">6.00</span><span> per loaf</span>
+                    <p>
+                        <button class="addToCart" data-product-id="12">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cupcakes</h2>
+
+            <div class="product-gallery">
+                <div class="product-card">
+                    <h3 class="productName">Vanilla Cupcake</h3>
+                    <p>A vanilla cupcake topped with vanilla buttercream.</p>
+                    <span>$</span><span class="price">3.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="13">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Chocolate Cupcake</h3>
+                    <p>A chocolate cupcake topped with chocolate frosting.</p>
+                    <span>$</span><span class="price">3.00</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="14">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs, Soy</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Red Velvet Cupcake</h3>
+                    <p>A red velvet cupcake topped with cream cheese frosting.</p>
+                    <span>$</span><span class="price">3.50</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="15">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="productName">Strawberry Cupcake</h3>
+                    <p>A strawberry cupcake topped with strawberry buttercream.</p>
+                    <span>$</span><span class="price">3.50</span><span> each</span>
+                    <p>
+                        <button class="addToCart" data-product-id="16">Add to Cart</button>
+                    </p>
+                    <p class="allergens">&#9888; Contains: Wheat, Milk, Eggs</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section> <!--Contact section-->
+            <p class="highlight">Contact Us for more information</p><!--Contact section heading-->
+            <form action="#"> <!--data collection-->
+                <div>
+                    <label for="names">Full names</label>
+                    <input type="text" id="names" name="names" placeholder="full names" >
+                    <label for="user-email">Email:</label>
+                    <input type="email" id="user-email" name="email" placeholder="example@gmail.com" required>
+                </div>
+                <!-- Customer comment section-->
+                <div>
+                    <label for="comment">Write your Comment</label>
+                    <textarea id="comment" name="comment" rows="5" cols="40" placeholder="Add Your Comment">
+                    </textarea>
+                </div>
+
+                <button type="submit">Send</button> <!--  button for Submitting-->
+            </form>
+        </section>
+    </main>
+
+    <script src="cart.js"></script>
 </body>
 </html>
